@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoElectric - Εξειδικευμένο Ηλεκτρολογείο Αυτοκινήτων</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome για τα εικονίδια -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- ΒΑΣΙΚΑ ΧΡΩΜΑΤΑ ΚΑΙ ΓΡΑΜΜΑΤΟΣΕΙΡΕΣ --- */
+        :root {
+            --primary-color: #f39c12; /* Πορτοκαλί/Κίτρινο */
+            --primary-hover: #e67e22; /* Πιο σκούρο πορτοκαλί για τα κουμπιά */
+            --dark-bg: #2c3e50; /* Σκούρο Μπλε/Γκρι */
+            --light-bg: #f8f9fa; /* Ανοιχτό Γκρι */
+            --text-color: #333333;
+        }
+
+        /* --- Κλείδωμα Οριζόντιου Σκρολ για Κινητά --- */
+        html, body {
+            overflow-x: hidden !important;
+            width: 100%;
+            max-width: 100vw;
+            position: relative;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--text-color);
+        }
+
+        html {
+            scroll-behavior: smooth; /* Ομαλό σκρολάρισμα στο μενού */
+        }
+
+        /* --- NAVBAR (Μενού) --- */
+        .navbar {
+            background-color: var(--dark-bg);
+            padding: 20px 0; /* Λίγο μεγαλύτερο αρχικό padding */
+            transition: all 0.4s ease-in-out; /* Ομαλή αλλαγή στο scroll */
+        }
+
+        /* Νέα κλάση που μπαίνει δυναμικά με JS στο scroll */
+        .navbar.navbar-scrolled {
+            padding: 10px 0;
+            background-color: rgba(44, 62, 80, 0.95); /* Ελαφριά διαφάνεια */
+            backdrop-filter: blur(8px); /* Glass effect */
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+        .navbar-brand {
+            color: #fff !important;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        .navbar-brand span {
+            color: var(--primary-color);
+        }
+        .nav-link {
+            color: #fff !important;
+            font-weight: 500;
+            margin-left: 15px;
+            transition: color 0.3s;
+        }
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+
+        /* --- HERO SECTION (Αρχική μεγάλη εικόνα) --- */
+        .hero-section {
+            /* ΠΡΟΣΟΧΗ: Άλλαξε το URL παρακάτω με το δικό σου link φωτογραφίας συνεργείου */
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), url('https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center;
+            background-size: cover;
+            background-attachment: fixed; /* ΑΥΤΟ ΚΑΝΕΙ ΤΟ PARALLAX ΕΦΕ */
+            color: #fff;
+            padding: 150px 0;
+            text-align: center;
+
+        }
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        .hero-section p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        .btn-custom {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            border: none;
+            transition: background 0.3s;
+        }
+        .btn-custom:hover {
+            background-color: var(--primary-hover);
+            color: #fff;
+        }
+
+        /* --- ΣΧΕΤΙΚΑ ΜΕ ΕΜΑΣ --- */
+        .about-section {
+            padding: 80px 0;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-weight: 700;
+            color: var(--dark-bg);
+            text-transform: uppercase;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary-color);
+            margin: 15px auto 0;
+        }
+
+        /* --- ΥΠΗΡΕΣΙΕΣ --- */
+        .services-section {
+            background-color: var(--light-bg);
+            padding: 80px 0;
+        }
+        .service-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-bottom: 30px;
+            height: 100%;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        .service-title {
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        /* --- ΕΠΙΚΟΙΝΩΝΙΑ --- */
+        .contact-section {
+            padding: 80px 0;
+            background-color: #fff;
+        }
+        .contact-info-box {
+            background-color: var(--dark-bg);
+            color: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            height: 100%;
+        }
+        .contact-info-box h4 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        .contact-info-box p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        .contact-info-box i {
+            width: 30px;
+            color: var(--primary-color);
+        }
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 350px;
+            border-radius: 10px;
+        }
+
+        /* --- ΤΟ ΣΥΝΕΡΓΕΙΟ ΜΑΣ (GALLERY) --- */
+        .gallery-section {
+            padding: 80px 0;
+            background-color: #fff;
+        }
+        .gallery-img {
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        .gallery-img:hover {
+            transform: scale(1.05);
+            z-index: 1;
+            position: relative;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2) !important;
+        }
+
+        /* --- ΚΡΙΤΙΚΕΣ GOOGLE --- */
+        .reviews-section {
+            padding: 80px 0;
+            background-color: var(--light-bg);
+        }
+        .review-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            border-top: 4px solid var(--primary-color);
+            height: 100%;
+            transition: transform 0.3s;
+        }
+        .review-card:hover {
+            transform: translateY(-5px);
+        }
+        .review-stars {
+            color: #FFD700; /* Χρυσό της Google */
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        .google-icon {
+            width: 30px;
+            height: 30px;
+            margin-bottom: 10px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #1a252f;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target=".navbar" data-bs-offset="70">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+        <div class="container">
+            <!-- Λογότυπο / Όνομα -->
+            <a class="navbar-brand" href="#home">Auto<span>Electric</span></a>
+            
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+    <li class="nav-item"><a class="nav-link" href="#home">Αρχική</a></li>
+    <li class="nav-item"><a class="nav-link" href="#about">Σχετικά με εμάς</a></li>
+    <li class="nav-item"><a class="nav-link" href="#services">Υπηρεσίες</a></li>
+    <li class="nav-item"><a class="nav-link" href="#gallery">Το Συνεργείο</a></li>
+    <li class="nav-item"><a class="nav-link" href="#reviews">Κριτικές</a></li>
+    <li class="nav-item"><a class="nav-link" href="#contact">Επικοινωνία</a></li>
+</ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <h1 data-aos="fade-down">Εξειδικευμένο Ηλεκτρολογείο Αυτοκινήτων</h1>
+        <p data-aos="fade-up" data-aos-delay="200">Αξιόπιστες λύσεις, σύγχρονος εξοπλισμός και άμεση εξυπηρέτηση για το όχημά σας.</p>
+        <div data-aos="zoom-in" data-aos-delay="400">
+            <a href="#contact" class="btn btn-custom">Καλέστε μας τώρα</a>
+        </div>
+    </section>
+
+    <!-- Σχετικά με εμάς -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title">Σχετικά με εμάς</h2>
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4" data-aos="fade-right">
+                    <!-- Εδώ μπορείς να βάλεις μια φωτογραφία του συνεργείου σου -->
+                    <img src="https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Συνεργείο" class="img-fluid rounded shadow">
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <h3>Η εμπειρία συναντά την τεχνολογία</h3>
+                    <p class="mt-3">Στο συνεργείο μας παρέχουμε εξειδικευμένες υπηρεσίες ηλεκτρολογείου αυτοκινήτων με υπευθυνότητα και επαγγελματισμό. Με πολυετή εμπειρία στον χώρο και συνεχή ενημέρωση στις νέες τεχνολογίες των οχημάτων, εγγυόμαστε την ασφαλή και σωστή λειτουργία του αυτοκινήτου σας.</p>
+                    <p>Διαθέτουμε διαγνωστικά μηχανήματα τελευταίας γενιάς για να εντοπίζουμε και να επιλύουμε κάθε βλάβη άμεσα και οικονομικά.</p>
+                    <ul class="list-unstyled mt-4">
+                        <li><i class="fas fa-check text-warning me-2"></i> Σύγχρονος διαγνωστικός εξοπλισμός</li>
+                        <li><i class="fas fa-check text-warning me-2"></i> Ανταλλακτικά κορυφαίας ποιότητας</li>
+                        <li><i class="fas fa-check text-warning me-2"></i> Άμεση εξυπηρέτηση & λογικές τιμές</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Υπηρεσίες -->
+    <section id="services" class="services-section">
+        <div class="container">
+            <h2 class="section-title">Οι Υπηρεσίες μας</h2>
+            <div class="row g-4">
+                <!-- Υπηρεσία 1 -->
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-card">
+                        <i class="fas fa-laptop-medical service-icon"></i>
+                        <h4 class="service-title">Ηλεκτρονική Διάγνωση</h4>
+                        <p>Πλήρης έλεγχος των ηλεκτρονικών συστημάτων του οχήματος με γνήσια διαγνωστικά μηχανήματα βλαβών.</p>
+                    </div>
+                </div>
+                <!-- Υπηρεσία 2 -->
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-card">
+                        <i class="fas fa-car-battery service-icon"></i>
+                        <h4 class="service-title">Μπαταρίες Αυτοκινήτων</h4>
+                        <p>Έλεγχος κατάστασης μπαταρίας, μέτρηση τάσης και άμεση αντικατάσταση με κορυφαία brands της αγοράς.</p>
+                    </div>
+                </div>
+                <!-- Υπηρεσία 3 -->
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-card">
+                        <i class="fas fa-cogs service-icon"></i>
+                        <h4 class="service-title">Μίζες & Δυναμό</h4>
+                        <p>Επισκευή, συντήρηση και αντικατάσταση σε μίζες και δυναμό (alternator) για όλα τα μοντέλα.</p>
+                    </div>
+                </div>
+                <!-- Υπηρεσία 4 -->
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-card">
+                        <i class="fas fa-snowflake service-icon"></i>
+                        <h4 class="service-title">Air Condition (A/C)</h4>
+                        <p>Έλεγχος διαρροών, συμπλήρωση φρέον (Freon), αντικατάσταση φίλτρων και επισκευή κομπρεσέρ.</p>
+                    </div>
+                </div>
+                <!-- Υπηρεσία 5 -->
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500">
+                    <div class="service-card">
+                        <i class="fas fa-microchip service-icon"></i>
+                        <h4 class="service-title">Επισκευή Εγκεφάλων</h4>
+                        <p>Έλεγχος, προγραμματισμός και επιδιόρθωση βλαβών στην κεντρική μονάδα ελέγχου (ECU) του οχήματος.</p>
+                    </div>
+                </div>
+                <!-- Υπηρεσία 6 -->
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="600">
+                    <div class="service-card">
+                        <i class="fas fa-lightbulb service-icon"></i>
+                        <h4 class="service-title">Φωτισμός & LED</h4>
+                        <p>Εγκατάσταση νέων συστημάτων φωτισμού, αναβάθμιση σε λάμπες LED/Xenon και ρύθμιση φαναριών.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Το Συνεργείο μας (Gallery) -->
+    <section id="gallery" class="gallery-section">
+        <div class="container">
+            <h2 class="section-title">Το Συνεργείο Μας</h2>
+            <div class="row g-3">
+                <!-- Φωτογραφία 1 -->
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1493238792000-8113da705763?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Συνεργείο 1" class="img-fluid rounded shadow-sm gallery-img">
+                </div>
+                <!-- Φωτογραφία 2 -->
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1625047509248-ec889cbff17f?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Συνεργείο 2" class="img-fluid rounded shadow-sm gallery-img">
+                </div>
+                <!-- Φωτογραφία 3 -->
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Συνεργείο 3" class="img-fluid rounded shadow-sm gallery-img">
+                </div>
+                <!-- Φωτογραφία 4 -->
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="400">
+                    <img src="https://plus.unsplash.com/premium_photo-1661770030805-0abb8fd880f1?q=80&w=1876&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Συνεργείο 4" class="img-fluid rounded shadow-sm gallery-img">
+                </div>
+                <!-- Φωτογραφία 5 -->
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="500">
+                    <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Συνεργείο 5" class="img-fluid rounded shadow-sm gallery-img">
+                </div>
+                <!-- Φωτογραφία 6 -->
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="600">
+                    <img src="https://images.unsplash.com/photo-1675034743126-0f250a5fee51?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Συνεργείο 6" class="img-fluid rounded shadow-sm gallery-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Κριτικές Google -->
+    <section id="reviews" class="reviews-section">
+        <div class="container">
+            <h2 class="section-title">Τι λένε οι πελάτες μας</h2>
+            <div class="row g-4">
+                <!-- Κριτική 1 -->
+                <div class="col-lg-4 col-md-6" data-aos="flip-left" data-aos-delay="100">
+                    <div class="review-card shadow-sm text-center">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google" class="google-icon">
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="fst-italic">"Εξαιρετικοί επαγγελματίες! Βρήκαν αμέσως τη βλάβη στο δυναμό και η τιμή ήταν πολύ λογική. Το συστήνω ανεπιφύλακτα."</p>
+                        <h6 class="fw-bold mt-3">- Γιώργος Παπαδόπουλος</h6>
+                    </div>
+                </div>
+                <!-- Κριτική 2 -->
+                <div class="col-lg-4 col-md-6" data-aos="flip-left" data-aos-delay="200">
+                    <div class="review-card shadow-sm text-center">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google" class="google-icon">
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="fst-italic">"Πήγα για αλλαγή μπαταρίας και έλεγχο στο air condition. Γρήγορη εξυπηρέτηση και καθαρός χώρος."</p>
+                        <h6 class="fw-bold mt-3">- Μαρία Κ.</h6>
+                    </div>
+                </div>
+                <!-- Κριτική 3 -->
+                <div class="col-lg-4 col-md-6" data-aos="flip-left" data-aos-delay="300">
+                    <div class="review-card shadow-sm text-center">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google" class="google-icon">
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p class="fst-italic">"Πολύ καλή δουλειά στην εγκατάσταση των νέων φώτων LED. Έχουν γνώση του αντικειμένου."</p>
+                        <h6 class="fw-bold mt-3">- Νίκος Αντωνίου</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Επικοινωνία -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Επικοινωνία</h2>
+            <div class="row g-4">
+                
+                <!-- Πληροφορίες Καταστήματος -->
+                <div class="col-lg-5" data-aos="fade-right">
+                    <div class="contact-info-box shadow">
+                        <h4>Στοιχεία Καταστήματος</h4>
+                        <p class="mb-4">Επικοινωνήστε μαζί μας για να κλείσετε ραντεβού ή ελάτε από τον χώρο μας για μια άμεση εκτίμηση.</p>
+                        
+                        <p><i class="fas fa-map-marker-alt"></i> <strong>Διεύθυνση:</strong> Οδός Παραδείγματος 12, Αθήνα, 123 45</p>
+                        <p><i class="fas fa-phone-alt"></i> <strong>Τηλέφωνο:</strong> 210 1234567 / 698 1234567</p>
+                        <p><i class="fas fa-envelope"></i> <strong>Email:</strong> info@autoelectric-example.gr</p>
+                        <br>
+                        <h4>Ωράριο Λειτουργίας</h4>
+                        <p><i class="fas fa-clock"></i> <strong>Δευ - Παρ:</strong> 08:30 - 17:30</p>
+                        <p><i class="fas fa-clock"></i> <strong>Σάββατο:</strong> 08:30 - 13:30</p>
+                        <p><i class="fas fa-times-circle"></i> <strong>Κυριακή:</strong> Κλειστά</p>
+                    </div>
+                </div>
+
+                <!-- Χάρτης Google (Placeholder) -->
+                <div class="col-lg-7" data-aos="fade-left">
+                    <div class="map-container shadow">
+                        <!-- Εδώ βάζεις το Embed link (iframe) από το Google Maps της επιχείρησής σου -->
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d100780.20165977329!2d23.659972352877028!3d37.9908320492862!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14a1bd1f067043f1%3A0x2736354576668dad!2zzpHOuM6uzr3OsQ!5e0!3m2!1sel!2sgr!4v1689772412345!5m2!1sel!2sgr" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p class="mb-0">&copy; 2024 AutoElectric. Με την επιφύλαξη παντός δικαιώματος.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- AOS JS -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<!-- Custom Scripts για Εφέ -->
+<script>
+    // Αρχικοποίηση AOS
+    AOS.init({
+        duration: 800, // Διάρκεια animation σε milliseconds
+        once: true,    // Το animation τρέχει μόνο την πρώτη φορά που σκρολάρεις
+        offset: 100    // Πόσα pixels πρέπει να φανούν για να ξεκινήσει το εφέ
+    });
+
+    // Sticky Navbar Εφέ
+    window.addEventListener('scroll', function() {
+        const navbar = document.querySelector('.navbar');
+        if (window.scrollY > 50) {
+            navbar.classList.add('navbar-scrolled');
+        } else {
+            navbar.classList.remove('navbar-scrolled');
+        }
+    });
+</script>
+
+</body>
+</html>
